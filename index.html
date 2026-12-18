@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Forklif Akhir Kerja</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+        }
+        /* Animasi Toast Notifikasi */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex items-center justify-center p-3 sm:p-5">
+
+    <!-- Container Utama Satu Layar -->
+    <main class="w-full max-w-2xl bg-white rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-200/90 overflow-hidden">
+        
+        <!-- Aksen Garis Tipis Atas -->
+        <div class="h-1 w-full bg-gradient-to-r from-slate-700 via-emerald-600 to-emerald-500"></div>
+
+        <!-- Header Elegan dengan Ikon Forklif SVG Minimalis -->
+        <header class="px-5 py-4 sm:px-6 sm:py-5 bg-gradient-to-b from-slate-50/90 to-white border-b border-slate-200/80">
+            <div class="flex items-center gap-3.5 sm:gap-4">
+                <!-- Badge Ikon Forklif -->
+                <div class="shrink-0 w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-br from-slate-100 to-emerald-50 border border-slate-200/90 shadow-sm flex items-center justify-center text-slate-700">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <!-- Bodi Forklif Minimalis -->
+                        <path d="M5 17H3v-5l2-4h6l2 4v5h-2" />
+                        <path d="M8 8V5a1 1 0 0 1 1-1h2" />
+                        <path d="M13 17H7" />
+                        <!-- Tiang Mast & Garpu -->
+                        <path d="M17 5v12" class="stroke-emerald-600" stroke-width="2" />
+                        <path d="M17 15h4v2" class="stroke-emerald-600" stroke-width="2" />
+                        <path d="M13 14h4" />
+                        <!-- Roda -->
+                        <circle cx="6.5" cy="17.5" r="2" fill="white" />
+                        <circle cx="13.5" cy="17.5" r="2" fill="white" />
+                    </svg>
+                </div>
+
+                <!-- Judul & Subjudul -->
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                        LAPORAN FORKLIF AKHIR KERJA
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+                        Input Data Ingot &amp; Pembuangan Harian
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Input -->
+        <form id="reportForm" class="p-4 sm:p-6 space-y-4 sm:space-y-5" onsubmit="return false;">
+            
+            <!-- 1. BAGIAN INFO DASAR (Tanggal & Shift) -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 bg-slate-50/70 rounded-xl p-3.5 sm:p-4 border border-slate-200/80">
+                <!-- Tanggal -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="inputTanggal" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Tanggal Laporan
+                    </label>
+                    <input 
+                        type="date" 
+                        id="inputTanggal" 
+                        class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+                        aria-label="Tanggal Laporan"
+                    >
+                </div>
+
+                <!-- Shift Toggle RED / WHITE -->
+                <div class="flex flex-col gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Shift Kerja
+                    </span>
+                    <div class="grid grid-cols-2 gap-1 rounded-lg border border-slate-300 p-1 bg-slate-200/60" role="group" aria-label="Pilih Shift">
+                        <button 
+                            type="button" 
+                            id="btnShiftRed" 
+                            onclick="setShift('RED')"
+                            class="py-1.5 text-xs font-bold rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-sm"
+                        >
+                            <span class="w-2 h-2 rounded-full bg-white"></span>
+                            RED
+                        </button>
+                        <button 
+                            type="button" 
+                            id="btnShiftWhite" 
+                            onclick="setShift('WHITE')"
+                            class="py-1.5 text-xs font-bold rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900"
+                        >
+                            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            WHITE
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid 2 Kolom untuk DATA INGOT & DATA PEMBUANGAN -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                
+                <!-- 2. BAGIAN DATA INGOT -->
+                <section class="bg-slate-50/70 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                    <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Data Ingot</h2>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="stockAwal" class="text-sm font-medium text-slate-700 whitespace-nowrap w-28 shrink-0">Stock Awal</label>
+                            <input type="text" id="stockAwal" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="stockAkhir" class="text-sm font-medium text-slate-700 whitespace-nowrap w-28 shrink-0">Stock Akhir</label>
+                            <input type="text" id="stockAkhir" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="pakaiMelting" class="text-sm font-medium text-slate-700 whitespace-nowrap w-28 shrink-0">Pakai Melting</label>
+                            <input type="text" id="pakaiMelting" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="ingotNG" class="text-sm font-medium text-slate-700 whitespace-nowrap w-28 shrink-0">Ingot NG</label>
+                            <input type="text" id="ingotNG" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. BAGIAN DATA PEMBUANGAN -->
+                <section class="bg-slate-50/70 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                    <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Data Pembuangan</h2>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="buangDebu" class="text-sm font-medium text-slate-700 whitespace-nowrap w-36 shrink-0">Buang Debu</label>
+                            <input type="text" id="buangDebu" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="buangPasir" class="text-sm font-medium text-slate-700 whitespace-nowrap w-36 shrink-0">Buang Pasir</label>
+                            <input type="text" id="buangPasir" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="buangTerakMelting" class="text-sm font-medium text-slate-700 whitespace-nowrap w-36 shrink-0">Buang Terak Melting</label>
+                            <input type="text" id="buangTerakMelting" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="buangTerakPouring" class="text-sm font-medium text-slate-700 whitespace-nowrap w-36 shrink-0">Buang Terak Pouring</label>
+                            <input type="text" id="buangTerakPouring" placeholder="0" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4. BAGIAN LAIN-LAIN -->
+            <section class="bg-slate-50/70 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">Lain-lain</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="flex flex-col gap-1">
+                        <label for="other" class="text-xs font-semibold text-slate-600">Other</label>
+                        <input type="text" id="other" placeholder="-" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="catatan" class="text-xs font-semibold text-slate-600">Catatan Tambahan (Opsional)</label>
+                        <input type="text" id="catatan" placeholder="-" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tombol Aksi Utama & Sekunder -->
+            <footer class="pt-1 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
+                <button 
+                    type="button" 
+                    onclick="resetForm()"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 active:scale-[0.98] transition flex items-center justify-center gap-2"
+                >
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Reset Form
+                </button>
+
+                <button 
+                    type="button" 
+                    onclick="shareToWhatsApp()"
+                    class="w-full sm:flex-1 sm:max-w-xs px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm shadow-emerald-600/25 transition flex items-center justify-center gap-2"
+                >
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2.006c-5.514 0-9.994 4.48-9.994 9.994 0 1.762.46 3.482 1.335 4.997L2 22l5.132-1.346a9.95 9.95 0 0 0 4.899 1.281h.004c5.514 0 9.994-4.48 9.994-9.994 0-2.67-1.04-5.18-2.928-7.068a9.927 9.927 0 0 0-7.07-2.867zm0 18.25h-.003a8.29 8.29 0 0 1-4.228-1.157l-.303-.18-3.142.824.839-3.063-.198-.315a8.268 8.268 0 0 1-1.268-4.365c0-4.576 3.724-8.3 8.303-8.3 2.217 0 4.301.864 5.868 2.432a8.248 8.248 0 0 1 2.432 5.87c0 4.576-3.724 8.254-8.3 8.254zm4.553-6.215c-.25-.125-1.476-.728-1.704-.811-.229-.084-.395-.125-.562.125-.166.25-.645.811-.791.978-.145.166-.291.187-.541.062-.25-.125-1.054-.388-2.008-1.238-.742-.662-1.243-1.48-1.389-1.73-.145-.25-.016-.385.11-.51.112-.112.25-.291.375-.437.125-.145.166-.25.25-.416.083-.166.041-.312-.021-.437-.062-.125-.562-1.353-.77-1.852-.202-.486-.408-.42-.562-.428-.145-.007-.312-.009-.479-.009s-.437.062-.666.312c-.229.25-.874.854-.874 2.082 0 1.228.895 2.415 1.02 2.582.125.166 1.761 2.688 4.267 3.77.596.258 1.061.411 1.424.526.599.19 1.144.163 1.575.099.48-.072 1.476-.603 1.684-1.186.208-.583.208-1.082.145-1.186-.062-.104-.229-.166-.479-.291z"/>
+                    </svg>
+                    Share ke WhatsApp
+                </button>
+            </footer>
+        </form>
+    </main>
+
+    <!-- Notifikasi Toast (pengganti alert) -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMessage">Membuka WhatsApp...</span>
+    </div>
+
+    <script>
+        let currentShift = 'RED';
+        let toastTimer = null;
+
+        // Mengatur tanggal hari ini secara otomatis
+        function setDefaultDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('inputTanggal').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        // Memformat tanggal ISO menjadi DD/MM/YYYY
+        function formatTanggalID(isoDate) {
+            if (!isoDate) return '-';
+            const [y, m, d] = isoDate.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        // Mengubah pilihan Shift RED / WHITE
+        function setShift(shift) {
+            currentShift = shift;
+            const btnRed = document.getElementById('btnShiftRed');
+            const btnWhite = document.getElementById('btnShiftWhite');
+
+            if (shift === 'RED') {
+                btnRed.className = 'py-1.5 text-xs font-bold rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-sm';
+                btnRed.querySelector('span').className = 'w-2 h-2 rounded-full bg-white';
+
+                btnWhite.className = 'py-1.5 text-xs font-bold rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+                btnWhite.querySelector('span').className = 'w-2 h-2 rounded-full bg-slate-400';
+            } else {
+                btnWhite.className = 'py-1.5 text-xs font-bold rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-sm border border-slate-300';
+                btnWhite.querySelector('span').className = 'w-2 h-2 rounded-full bg-slate-200 border border-slate-500';
+
+                btnRed.className = 'py-1.5 text-xs font-bold rounded-md transition-all duration-150 flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+                btnRed.querySelector('span').className = 'w-2 h-2 rounded-full bg-red-500';
+            }
+        }
+
+        // Mengambil nilai input dengan fallback '-' jika kosong
+        function val(id) {
+            const el = document.getElementById(id);
+            return el && el.value.trim() !== '' ? el.value.trim() : '-';
+        }
+
+        // Membuka WhatsApp otomatis dengan pesan yang sudah terformat rapi
+        function shareToWhatsApp() {
+            const tanggal = formatTanggalID(document.getElementById('inputTanggal').value);
+
+            const formattedText = 
+`*LAPORAN FORKLIF AKHIR KERJA*
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Tanggal  : ${tanggal}
+Shift    : ${currentShift}
+
+*DATA INGOT*
+• Stock Awal          : ${val('stockAwal')}
+• Stock Akhir         : ${val('stockAkhir')}
+• Pakai Melting       : ${val('pakaiMelting')}
+• Ingot NG            : ${val('ingotNG')}
+
+*DATA PEMBUANGAN*
+• Buang Debu          : ${val('buangDebu')}
+• Buang Pasir         : ${val('buangPasir')}
+• Buang Terak Melting : ${val('buangTerakMelting')}
+• Buang Terak Pouring : ${val('buangTerakPouring')}
+
+*LAIN-LAIN*
+• Other               : ${val('other')}
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Catatan : ${val('catatan')}`;
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(formattedText)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Membuka WhatsApp...');
+        }
+
+        // Mengosongkan semua input formulir
+        function resetForm() {
+            document.getElementById('reportForm').reset();
+            setDefaultDate();
+            setShift('RED');
+            showToast('Formulir berhasil dikosongkan.');
+        }
+
+        // Menampilkan notifikasi toast sementara
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden', 'toast-show');
+            void toast.offsetWidth; // trigger reflow
+            toast.classList.add('toast-show');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-show');
+            }, 2500);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function () {
+            setDefaultDate();
+        };
+    </script>
+</body>
+</html>
